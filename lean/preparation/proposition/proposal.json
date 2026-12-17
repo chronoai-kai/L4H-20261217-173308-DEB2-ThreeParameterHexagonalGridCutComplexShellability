@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is the $k$-cut complex $\\Delta_k(H_{r\\times s\\times t})$ shellable for every choice of integers $r,s,t\\ge 1$ and $k\\ge 4$?",
+      "id": "statement",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r s t k : ℕ, 1 ≤ r → 1 ≤ s → 1 ≤ t → 4 ≤ k →\n    chandrakarHasCutShelling (chandrakarThreeParameterHexagonalGrid r s t) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $H_{r\\times s\\times t}$ consists of the vertices and edges of the cells in a hexagon-shaped region of the infinite hexagonal tiling. Its three pairs of opposite sides have lengths $r,s,t$, counted in cells.",
+      "id": "grid",
+      "lean_fragment": "/-- Axial cell coordinates for the three pairs of opposite sides.\nFor positive r, s, t, the lines fixing a + b, b, and a contain r, s, and t\ncells on each respective side. When r = 1 the sum bounds are redundant. -/\ndef chandrakarGridCells (r s t : ℕ) : Finset (ℤ × ℤ) :=\n  let aMax : ℤ := (s : ℤ) + (r : ℤ) - 2\n  let bMax : ℤ := (t : ℤ) + (r : ℤ) - 2\n  let sumMin : ℤ := (r : ℤ) - 1\n  ((Finset.Icc 0 aMax).product (Finset.Icc 0 bMax)).filter fun c =>\n    sumMin ≤ c.1 + c.2 ∧ c.1 + c.2 ≤ aMax + bMax - sumMin\n\n/-- Cyclic corner offsets from the cell center (3a, a + 2b).\nThe embedding (x, y) ↦ (x / 2, √3 * y / 2) gives regular unit hexagons. -/\nprivate def chandrakarCornerOffset : Fin 6 → ℤ × ℤ :=\n  ![(2, 0), (1, 1), (-1, 1), (-2, 0), (-1, -1), (1, -1)]\n\nprivate def chandrakarGridCorner (c : ℤ × ℤ) (i : Fin 6) : ℤ × ℤ :=\n  let d := chandrakarCornerOffset i\n  (3 * c.1 + d.1, c.1 + 2 * c.2 + d.2)\n\n/-- The distinct tiling vertices incident with the selected cells. -/\ndef chandrakarGridVertices (r s t : ℕ) : Finset (ℤ × ℤ) :=\n  (chandrakarGridCells r s t).biUnion fun c =>\n    Finset.univ.image (chandrakarGridCorner c)\n\n/-- Edges are consecutive corners of selected cells. The index i + 1 wraps modulo six. -/\ndef chandrakarThreeParameterHexagonalGrid (r s t : ℕ) :\n    SimpleGraph ↥(chandrakarGridVertices r s t) where\n  Adj u v :=\n    u ≠ v ∧\n      ∃ c ∈ chandrakarGridCells r s t, ∃ i : Fin 6,\n        (u.val = chandrakarGridCorner c i ∧ v.val = chandrakarGridCorner c (i + 1)) ∨\n        (v.val = chandrakarGridCorner c i ∧ u.val = chandrakarGridCorner c (i + 1))\n  symm := ⟨by\n    intro u v h\n    obtain ⟨hne, c, hc, i, hSide⟩ := h\n    exact ⟨Ne.symm hne, c, hc, i, hSide.elim Or.inr Or.inl⟩⟩\n  loopless := by\n    constructor\n    intro v h\n    exact h.1 rfl",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $G$ with vertex set $V$, the facets of $\\Delta_k(G)$ are the complements $V\\setminus T$ of $k$-element sets $T\\subseteq V$ for which the induced subgraph $G[T]$ is disconnected.",
+      "id": "cut-complex",
+      "lean_fragment": "private abbrev chandrakarDisconnectedSet {V : Type*} (G : SimpleGraph V) (k : ℕ) :=\n  {T : Finset V // T.card = k ∧ ¬ (G.induce (↑T : Set V)).Connected}\n\n/-- The faces lie in the complements of disconnected induced k-sets. -/\nprivate def chandrakarCutFaces {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : Set (Finset V) :=\n  {F | ∃ T : chandrakarDisconnectedSet G k, F ⊆ T.valᶜ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A shelling is an ordering $F_1,\\ldots,F_N$ of the facets such that for each $i<j$ there are $\\ell<j$ and $w\\in F_j\\setminus F_i$ with $F_\\ell\\cap F_j=F_j\\setminus\\{w\\}$. If there are no such $k$-element sets, the void complex is shellable by convention.",
+      "id": "shellability",
+      "lean_fragment": "/-- A shelling enumerates the maximal faces and satisfies the paper's ridge criterion.\nThe empty enumeration covers the void complex. -/\ndef chandrakarHasCutShelling {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ (n : ℕ) (facets : Fin n ≃ {F : Finset V // Maximal (· ∈ chandrakarCutFaces G k) F}),\n    (∀ i, (facets i).val.card = Fintype.card V - k) ∧\n    ∀ ⦃i j⦄, i < j →\n      ∃ l < j, ∃ w ∈ (facets j).val \\ (facets i).val,\n        (facets l).val ∩ (facets j).val = (facets j).val \\ {w}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cddc04533b28a611440cd6013ead724195056a92",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement represents the grid with integer coordinates, forms facets from complements of vertex sets that induce disconnected subgraphs, and asks for an ordering of the facets that satisfies the shelling criterion. The ordering may be empty when there are no facets.",
+      "credit": "Himanshu Chandrakar posed the question in On Shellability of 3-Cut Complexes of Hexagonal Grid Graphs. The grid family comes from Independence Complexes of Hexagonal Grid Graphs by Himanshu Chandrakar and Anurag Singh. The cut complex and the convention that the void complex is shellable follow Bayer and coauthors.",
+      "motivation": "Computations for hexagonal line tilings led Chandrakar to ask whether shellability persists for cut complexes with k at least four. The general question allows all three side lengths of the hexagonal region to vary.",
+      "statement": "Is the $k$-cut complex $\\Delta_k(H_{r\\times s\\times t})$ shellable for every choice of integers $r,s,t\\ge 1$ and $k\\ge 4$?",
+      "title": "Shellability of cut complexes of three-parameter hexagonal grids"
+    },
+    "zh": {
+      "contribution": "形式命题用整数坐标表示网格，以诱导不连通子图的顶点集的补集为极大面，询问这些极大面是否存在满足壳序判据的排列。没有极大面时，允许空排列。",
+      "credit": "原问由 Himanshu Chandrakar 在 On Shellability of 3-Cut Complexes of Hexagonal Grid Graphs 中提出。网格族定义来自 Himanshu Chandrakar 与 Anurag Singh 的 Independence Complexes of Hexagonal Grid Graphs。割复形及空无复形可壳的约定沿用 Bayer 等人的工作。",
+      "motivation": "六边形链上的计算促使 Chandrakar 追问，当 k 至少为四时，割复形是否仍然可壳。推广后的问题允许六边形区域的三个边长参数各自变化。",
+      "statement": "对所有正整数 $r,s,t$ 及所有整数 $k\\ge 4$，$k$-割复形 $\\Delta_k(H_{r\\times s\\times t})$ 是否都可壳？",
+      "title": "三参数六边形网格图的割复形可壳性"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-173308-DEB2-ThreeParameterHexagonalGridCutComplexShellability",
+  "review_scope": {
+    "boundary_cases": "r=1 时两道和界冗余，保留 s×t 个格。r=s=t=1 时网格为六环。k 等于或超过顶点数时仍在量词范围内。在 k 等于顶点数时，连通网格的全顶点集不提供割集。对所有没有大小为 k 的诱导不连通顶点集的情形，空枚举给出壳序。",
+    "correspondence": {
+      "conclusion": "对每组满足下界的 r、s、t、k，断言该网格的 k-割复形存在壳序。",
+      "correspondence": "格心区域给出三对相对的边界切片，按格计数分别为 r、s、t。取所选格子的角点及相邻角点之间的边得到源图。对其诱导子图取不连通判定，补集的向下闭包给出源割复形。极大面的双射及交等式落实壳序判据。",
+      "definitions": "网格由按三对对边格数选出的六边形的角点和边组成。割复形由大小为 k 的诱导不连通顶点集的补集生成。可壳性由覆盖所有极大面的壳序刻画。",
+      "hypotheses": "r、s、t 均至少为 1，k 至少为 4。Lean 中自然数配以对应的四个下界，覆盖原问的整数取值。",
+      "reviewer": "site-review-b1HOHRkohMACS20DX4pOLuW2qU3kZVqNHOEfsusgt14",
+      "scope": "审核第 17 页的一般三参数提问及其定义，包括 r=1 的单层族、至少一个参数为 1 的退化情形和 r、s、t 均大于 1 的区域。",
+      "source_statement": "Chandrakar，arXiv:2512.21755v3，第 5 节印刷页 17。Question 5.1 之后紧接的段落把问题推广到一般网格 H_{r×s×t}，询问每组正整数 r、s、t 和每个 k≥4 的割复形是否可壳。"
+    },
+    "dependencies": "源问见 Chandrakar 的 arXiv:2512.21755v3 第 17 页。割复形、壳序及空无复形约定见同文第 6 页定义 2.5、2.6 及紧随的判据。网格和单层标号见 Chandrakar–Singh 的 arXiv:2512.21318v1 第 2.2 节第 3–4 页。冻结目标中的有限集、简单图、诱导子图连通性和极大性采用 Mathlib 的定义。",
+    "domains": "r、s、t、k 取自然数并受原问下界约束。格心和角点在整数坐标中，网格顶点为有限角点集的元素，割集和面为该顶点类型上的有限集。",
+    "nonvacuity": "r=s=t=1、k=4 满足全部约束。按六环顺序从 0 标到 5，顶点集 {0,1,3,4} 诱导两条分离的边，其补集 {2,5} 是极大面。r=s=t=2 的七格网格在 k=4 时也有割集。",
+    "preparer": "site-publication-cddc04533b28a611440cd6013ead724195056a92",
+    "reviewer": "site-review-b1HOHRkohMACS20DX4pOLuW2qU3kZVqNHOEfsusgt14",
+    "source_sha256": "ffb64aa04ec5d08454e7a815bdc26ed3a1eb07e50ea1d81fe4c8c97656117e0c",
+    "target_digest": "3026499d3fced95a5461eb86da8f66b025950336e5dc35e3d42df83ecaeccbd2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Himanshu Chandrakar"
+    ],
+    "locator": "Section 5, printed page 17, paragraph immediately after Question 5.1.",
+    "path": "README.md",
+    "prior_credit": "Chandrakar posed the three-parameter question. Chandrakar and Singh described the three-parameter grid region.",
+    "revision": "cddc04533b28a611440cd6013ead724195056a92",
+    "sha256": "ffb64aa04ec5d08454e7a815bdc26ed3a1eb07e50ea1d81fe4c8c97656117e0c"
+  },
+  "source_digest": "ffb64aa04ec5d08454e7a815bdc26ed3a1eb07e50ea1d81fe4c8c97656117e0c",
+  "sources": {
+    "README.md": {
+      "sha256": "ffb64aa04ec5d08454e7a815bdc26ed3a1eb07e50ea1d81fe4c8c97656117e0c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Axial cell coordinates for the three pairs of opposite sides.\nFor positive r, s, t, the lines fixing a + b, b, and a contain r, s, and t\ncells on each respective side. When r = 1 the sum bounds are redundant. -/\ndef chandrakarGridCells (r s t : ℕ) : Finset (ℤ × ℤ) :=\n  let aMax : ℤ := (s : ℤ) + (r : ℤ) - 2\n  let bMax : ℤ := (t : ℤ) + (r : ℤ) - 2\n  let sumMin : ℤ := (r : ℤ) - 1\n  ((Finset.Icc 0 aMax).product (Finset.Icc 0 bMax)).filter fun c =>\n    sumMin ≤ c.1 + c.2 ∧ c.1 + c.2 ≤ aMax + bMax - sumMin\n\n/-- Cyclic corner offsets from the cell center (3a, a + 2b).\nThe embedding (x, y) ↦ (x / 2, √3 * y / 2) gives regular unit hexagons. -/\nprivate def chandrakarCornerOffset : Fin 6 → ℤ × ℤ :=\n  ![(2, 0), (1, 1), (-1, 1), (-2, 0), (-1, -1), (1, -1)]\n\nprivate def chandrakarGridCorner (c : ℤ × ℤ) (i : Fin 6) : ℤ × ℤ :=\n  let d := chandrakarCornerOffset i\n  (3 * c.1 + d.1, c.1 + 2 * c.2 + d.2)\n\n/-- The distinct tiling vertices incident with the selected cells. -/\ndef chandrakarGridVertices (r s t : ℕ) : Finset (ℤ × ℤ) :=\n  (chandrakarGridCells r s t).biUnion fun c =>\n    Finset.univ.image (chandrakarGridCorner c)\n\n/-- Edges are consecutive corners of selected cells. The index i + 1 wraps modulo six. -/\ndef chandrakarThreeParameterHexagonalGrid (r s t : ℕ) :\n    SimpleGraph ↥(chandrakarGridVertices r s t) where\n  Adj u v :=\n    u ≠ v ∧\n      ∃ c ∈ chandrakarGridCells r s t, ∃ i : Fin 6,\n        (u.val = chandrakarGridCorner c i ∧ v.val = chandrakarGridCorner c (i + 1)) ∨\n        (v.val = chandrakarGridCorner c i ∧ u.val = chandrakarGridCorner c (i + 1))\n  symm := ⟨by\n    intro u v h\n    obtain ⟨hne, c, hc, i, hSide⟩ := h\n    exact ⟨Ne.symm hne, c, hc, i, hSide.elim Or.inr Or.inl⟩⟩\n  loopless := by\n    constructor\n    intro v h\n    exact h.1 rfl\n\nprivate abbrev chandrakarDisconnectedSet {V : Type*} (G : SimpleGraph V) (k : ℕ) :=\n  {T : Finset V // T.card = k ∧ ¬ (G.induce (↑T : Set V)).Connected}\n\n/-- The faces lie in the complements of disconnected induced k-sets. -/\nprivate def chandrakarCutFaces {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : Set (Finset V) :=\n  {F | ∃ T : chandrakarDisconnectedSet G k, F ⊆ T.valᶜ}\n\n/-- A shelling enumerates the maximal faces and satisfies the paper's ridge criterion.\nThe empty enumeration covers the void complex. -/\ndef chandrakarHasCutShelling {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ (n : ℕ) (facets : Fin n ≃ {F : Finset V // Maximal (· ∈ chandrakarCutFaces G k) F}),\n    (∀ i, (facets i).val.card = Fintype.card V - k) ∧\n    ∀ ⦃i j⦄, i < j →\n      ∃ l < j, ∃ w ∈ (facets j).val \\ (facets i).val,\n        (facets l).val ∩ (facets j).val = (facets j).val \\ {w}\n\ndef wishpool_target_prop : Prop :=\n  ∀ r s t k : ℕ, 1 ≤ r → 1 ≤ s → 1 ≤ t → 4 ≤ k →\n    chandrakarHasCutShelling (chandrakarThreeParameterHexagonalGrid r s t) k\n",
+    "state": "preparing",
+    "target_digest": "3026499d3fced95a5461eb86da8f66b025950336e5dc35e3d42df83ecaeccbd2"
+  },
+  "target_id": "proposition"
+}

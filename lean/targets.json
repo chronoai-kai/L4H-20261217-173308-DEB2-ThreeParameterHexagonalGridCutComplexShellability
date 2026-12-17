@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3026499d3fced95a5461eb86da8f66b025950336e5dc35e3d42df83ecaeccbd2",
-      "source": {
-        "revision": "cddc04533b28a611440cd6013ead724195056a92",
-        "path": "README.md",
-        "sha256": "ffb64aa04ec5d08454e7a815bdc26ed3a1eb07e50ea1d81fe4c8c97656117e0c",
-        "authors": [
-          "Himanshu Chandrakar"
-        ],
-        "locator": "Section 5, printed page 17, paragraph immediately after Question 5.1.",
-        "prior_credit": "Chandrakar posed the three-parameter question. Chandrakar and Singh described the three-parameter grid region."
-      },
       "reading": {
         "en": {
           "statement": "Is the $k$-cut complex $\\Delta_k(H_{r\\times s\\times t})$ shellable for every choice of integers $r,s,t\\ge 1$ and $k\\ge 4$?",
@@ -35,7 +23,43 @@
           "title": "三参数六边形网格图的割复形可壳性",
           "value": "有限坐标模型明确给出一般网格及其单层特例，并保留原问的全部割数范围。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "r=1 时两道和界冗余，保留 s×t 个格。r=s=t=1 时网格为六环。k 等于或超过顶点数时仍在量词范围内。在 k 等于顶点数时，连通网格的全顶点集不提供割集。对所有没有大小为 k 的诱导不连通顶点集的情形，空枚举给出壳序。",
+        "correspondence": {
+          "conclusion": "对每组满足下界的 r、s、t、k，断言该网格的 k-割复形存在壳序。",
+          "correspondence": "格心区域给出三对相对的边界切片，按格计数分别为 r、s、t。取所选格子的角点及相邻角点之间的边得到源图。对其诱导子图取不连通判定，补集的向下闭包给出源割复形。极大面的双射及交等式落实壳序判据。",
+          "definitions": "网格由按三对对边格数选出的六边形的角点和边组成。割复形由大小为 k 的诱导不连通顶点集的补集生成。可壳性由覆盖所有极大面的壳序刻画。",
+          "hypotheses": "r、s、t 均至少为 1，k 至少为 4。Lean 中自然数配以对应的四个下界，覆盖原问的整数取值。",
+          "reviewer": "site-review-b1HOHRkohMACS20DX4pOLuW2qU3kZVqNHOEfsusgt14",
+          "scope": "审核第 17 页的一般三参数提问及其定义，包括 r=1 的单层族、至少一个参数为 1 的退化情形和 r、s、t 均大于 1 的区域。",
+          "source_statement": "Chandrakar，arXiv:2512.21755v3，第 5 节印刷页 17。Question 5.1 之后紧接的段落把问题推广到一般网格 H_{r×s×t}，询问每组正整数 r、s、t 和每个 k≥4 的割复形是否可壳。"
+        },
+        "dependencies": "源问见 Chandrakar 的 arXiv:2512.21755v3 第 17 页。割复形、壳序及空无复形约定见同文第 6 页定义 2.5、2.6 及紧随的判据。网格和单层标号见 Chandrakar–Singh 的 arXiv:2512.21318v1 第 2.2 节第 3–4 页。冻结目标中的有限集、简单图、诱导子图连通性和极大性采用 Mathlib 的定义。",
+        "domains": "r、s、t、k 取自然数并受原问下界约束。格心和角点在整数坐标中，网格顶点为有限角点集的元素，割集和面为该顶点类型上的有限集。",
+        "evidence": {
+          "audit_sha256": "b3f2d15482513f97f50d9f5d73cda5a583511ffa2c793c4072c55f801dcf4d2f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "87df541537162b3ca6c12b7d24a23421569abc1a93252277ca7003324fbb76a0"
+        },
+        "nonvacuity": "r=s=t=1、k=4 满足全部约束。按六环顺序从 0 标到 5，顶点集 {0,1,3,4} 诱导两条分离的边，其补集 {2,5} 是极大面。r=s=t=2 的七格网格在 k=4 时也有割集。",
+        "preparer": "site-publication-cddc04533b28a611440cd6013ead724195056a92",
+        "reviewer": "site-review-b1HOHRkohMACS20DX4pOLuW2qU3kZVqNHOEfsusgt14",
+        "source_sha256": "ffb64aa04ec5d08454e7a815bdc26ed3a1eb07e50ea1d81fe4c8c97656117e0c",
+        "target_digest": "3026499d3fced95a5461eb86da8f66b025950336e5dc35e3d42df83ecaeccbd2"
+      },
+      "source": {
+        "authors": [
+          "Himanshu Chandrakar"
+        ],
+        "locator": "Section 5, printed page 17, paragraph immediately after Question 5.1.",
+        "path": "README.md",
+        "prior_credit": "Chandrakar posed the three-parameter question. Chandrakar and Singh described the three-parameter grid region.",
+        "revision": "cddc04533b28a611440cd6013ead724195056a92",
+        "sha256": "ffb64aa04ec5d08454e7a815bdc26ed3a1eb07e50ea1d81fe4c8c97656117e0c"
+      },
+      "state": "ready",
+      "target_digest": "3026499d3fced95a5461eb86da8f66b025950336e5dc35e3d42df83ecaeccbd2"
     }
   }
 }
