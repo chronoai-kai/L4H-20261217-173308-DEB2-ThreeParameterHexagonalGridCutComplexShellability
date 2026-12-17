@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-173308-DEB2-ThreeParameterHexagonalGridCutComplexShellability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3026499d3fced95a5461eb86da8f66b025950336e5dc35e3d42df83ecaeccbd2",
+      "source": {
+        "revision": "cddc04533b28a611440cd6013ead724195056a92",
+        "path": "README.md",
+        "sha256": "ffb64aa04ec5d08454e7a815bdc26ed3a1eb07e50ea1d81fe4c8c97656117e0c",
+        "authors": [
+          "Himanshu Chandrakar"
+        ],
+        "locator": "Section 5, printed page 17, paragraph immediately after Question 5.1.",
+        "prior_credit": "Chandrakar posed the three-parameter question. Chandrakar and Singh described the three-parameter grid region."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is the $k$-cut complex $\\Delta_k(H_{r\\times s\\times t})$ shellable for every choice of integers $r,s,t\\ge 1$ and $k\\ge 4$?",
+          "title": "Shellability of cut complexes of three-parameter hexagonal grids",
+          "value": "A finite coordinate model makes the general grid and its one-layer specialization explicit while retaining the full range of cut sizes in the source."
+        },
+        "zh": {
+          "statement": "对所有正整数 $r,s,t$ 及所有整数 $k\\ge 4$，$k$-割复形 $\\Delta_k(H_{r\\times s\\times t})$ 是否都可壳？",
+          "title": "三参数六边形网格图的割复形可壳性",
+          "value": "有限坐标模型明确给出一般网格及其单层特例，并保留原问的全部割数范围。"
+        }
+      }
+    }
+  }
 }
