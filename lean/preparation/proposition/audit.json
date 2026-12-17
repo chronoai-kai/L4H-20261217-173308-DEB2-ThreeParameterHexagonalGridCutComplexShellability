@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "三个边长均可各自等于 1，k=4 取到下界，k 无上界。r=1 给出单层子族。",
+      "clause": "statement",
+      "conclusion": "对每个允许的网格与每个 k，结论是其 k-割复形可壳。",
+      "definitions": "wishpool_target_prop 将三个参数交给 chandrakarThreeParameterHexagonalGrid，再将该图及 k 交给 chandrakarHasCutShelling。",
+      "dependencies": "Chandrakar 第 17 页 Question 5.1 紧接段落，以及 Chandrakar–Singh 第 3 页对三参数网格正边长的定义。",
+      "hypotheses": "四个蕴含前提恰为 1≤r、1≤s、1≤t、4≤k。",
+      "nonvacuity": "取 r=s=t=2、k=4 是满足全部前提的非单层实例，其割复形有极大面。",
+      "quantifiers": "∀ r s t k : ℕ 对三个边长参数和 k 分别全称量化。正整数与满足对应下界的自然数一一对应。",
+      "scope_and_credit": "Chandrakar 提出这一推广问题。冻结声明覆盖三参数族上全部 k≥4 的原问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 r=1 时区域退化为轴向矩形 0≤a<s、0≤b<t，锯齿路径对应原文的行，连续点边和跨行边分别对应 A_j 与 B_k，末行使用奇数标签。边长为 1 时角点区域的某些极端格心可重合。全取 1 时图为六环。",
+      "clause": "grid",
+      "conclusion": "三组区间界截取所需的六边形区域，顶点和边的并给出源图。在每条镶嵌边的两端，分别有一个只碰该端点的第三格。如果两端都在区域内而共边两格均未选中，两个第三格必须选中。共边两格的 a、b、a+b 坐标各在两个第三格的对应坐标之间，区间界也会纳入共边两格。因此所得边集亦与区域顶点上的镶嵌诱导边集一致。",
+      "definitions": "记 d=r−1，A=s+r−2，B=t+r−2。格心满足 0≤a≤A、0≤b≤B、d≤a+b≤A+B−d。固定 a+b、b、a 的两条边界各含 r、s、t 格。中心 (3a,a+2b) 加循环角偏移，经 (x,y)↦(x/2,√3·y/2) 得到正六边形。角点按坐标合并，邻接恰为所选格中一条边的两端。",
+      "dependencies": "Chandrakar–Singh 第 2.2 节第 3–4 页，坐标构造说明的边界与共享边论证，以及冻结代码的有限集和 SimpleGraph。",
+      "hypotheses": "正边长保证每类边界切片都有规定数量的格心。相邻格心差为 ±(1,0)、±(0,1) 或 ±(1,−1)，相邻格共用两个角点及其间的边。",
+      "nonvacuity": "独立枚举得到 (r,s,t)=(1,4,6) 有 24 格、68 点、91 边，(2,3,4) 有 18 格、52 点、69 边。对 1≤s,t≤6 的单层参数，逐一重标后与原文 A_j、B_k 顶点及边的公式一致。",
+      "quantifiers": "每组正整数 r、s、t 生成一个有限区域。选中格的全部六个角点和六条边均参与构图。",
+      "scope_and_credit": "Chandrakar 与 Singh 给出一般区域及单层标号。冻结 Target 用轴向坐标表示同一个网格族。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若没有诱导不连通的 k 元集，则面谓词对所有 F 均不成立。k>|V| 时没有 k 元集，亦落入此情形。",
+      "clause": "cut-complex",
+      "conclusion": "有限集的面谓词与原文定义 2.5 的生成方式一致，极大面恰为断开 k 集的补集。",
+      "definitions": "chandrakarDisconnectedSet 以 G.induce 上的连通性取否表示不连通。chandrakarCutFaces 取所有这些 T 的补集的子集。由于各补集都有同一基数 |V|−k，恰为后续 Maximal 限定的极大面。",
+      "dependencies": "Chandrakar 第 6 页定义 2.5，引用 Bayer 等人的定义 2.7。形式化用有限集的基数、补集、包含关系和诱导子图连通性。",
+      "hypotheses": "G 有有限顶点类型和可判定相等，主命题实例由坐标顶点有限集提供。主命题的 k≥4 保证候选 T 为非空集。",
+      "nonvacuity": "在单格六环上 k=4 时，沿环编号的 {0,1,3,4} 是一个四元诱导不连通集，其补集是极大面，枚举共有九个极大面。",
+      "quantifiers": "对给定的 G、k 遍历所有有限顶点子集 T，要求 T.card=k，测试 G 在 T 上的诱导子图是否不连通。",
+      "scope_and_credit": "审核覆盖普通 k-割复形的定义。README 的极大面表述与原文归于 Bayer 等人的割复形定义一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "没有断开 k 集时没有面或极大面，可取 n=0，面基数与 i<j 的条件均由空索引满足。只有一个极大面时取 n=1，仍无 i<j。",
+      "clause": "shellability",
+      "conclusion": "存在这样的双射与存在满足原文交等式的壳序等价。",
+      "definitions": "双射按 Fin n 的顺序列出全部极大面各一次。极大面基数校验表达纯性，因所有极大面基数均为 |V|−k 而自动成立。判据要求 F_ℓ∩F_j=F_j∖{w}。",
+      "dependencies": "Chandrakar 第 6 页定义 2.6 后的等价判据及对 Bayer 等人 Remark 2.5 的引用。形式化使用极大性、Fin 的次序、双射、交与差。",
+      "hypotheses": "用割复形的极大面，比较从零开始的有限序号。将各序号加一就得到原文从一开始的顺序。",
+      "nonvacuity": "六环 k=4 时有九个极大面，壳序谓词实际约束不同面的先后关系。六环 k=5 时删去任何一顶点余下路径均连通，实际出现 n=0 的边界情形。",
+      "quantifiers": "存在 n 及从 Fin n 到所有极大面的双射。任意 i<j 时，要求存在 ℓ<j 和 w∈F_j∖F_i。",
+      "scope_and_credit": "壳序条件采用 Chandrakar 文中援引 Kozlov 的等价判据，空无复形可壳沿用 Bayer 等人的约定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "87df541537162b3ca6c12b7d24a23421569abc1a93252277ca7003324fbb76a0",
+  "repository": "lean4human/L4H-20261217-173308-DEB2-ThreeParameterHexagonalGridCutComplexShellability",
+  "reviewer_operation": "site-review-b1HOHRkohMACS20DX4pOLuW2qU3kZVqNHOEfsusgt14",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Chandrakar 第 17 页在 Question 5.1 给出单层情形的边界 m,n≥1、k≥4，紧接着把同一问题推广到一般网格 H_{r×s×t}，并以 k≥4 重申提问。Chandrakar–Singh 第 3 页第 2.2 节对一般网格要求三对相对边长为正整数，以格计数，第 3–4 页给出单层标号。Chandrakar 第 6 页定义 2.5、2.6、壳序等价判据和空无复形约定补全了结论的含义。冻结 README 的原问及定义和 Target 的对应声明覆盖这些条件。冻结 Target 的 SHA-256 与审核上下文一致，坐标解释和既有独立候选复核用于交叉校验。",
+  "source_digest": "ffb64aa04ec5d08454e7a815bdc26ed3a1eb07e50ea1d81fe4c8c97656117e0c",
+  "target_id": "proposition"
+}
